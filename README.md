@@ -127,6 +127,23 @@ Custom paths or model:
 python apps/generate_srt.py -a audios/sample.wav -o subs/sample.srt -m base
 ```
 
+Original language vs English subtitles (CLI):
+
+```bash
+python apps/generate_srt.py -a audios/sample.wav --task translate
+python apps/generate_srt.py -a audios/sample.wav --language hi
+```
+
+### Web UI (Streamlit)
+
+Upload a video in the browser and download a version with burned-in subtitles (same pipeline as the CLI). From the repo root, with the venv active:
+
+```bash
+streamlit run apps/app.py
+```
+
+The first run may download the Whisper weights for the model you choose in the UI.
+
 ### Burn subtitles into the video
 
 Hard-encodes subtitles with FFmpeg (`libx264` + copied audio). Defaults: **`videos/sample.mp4`**, **`subs/sample.srt`**, output **`videos/sample_captioned.mp4`**:

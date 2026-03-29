@@ -34,6 +34,9 @@ def generate_srt(
     output_path: str | Path,
     *,
     model_size: str = "base",
+    model: whisper.Whisper | None = None,
+    task: str = "transcribe",
+    language: str | None = None,
 ) -> Path:
     audio_path = Path(audio_path)
     output_path = Path(output_path)
@@ -44,8 +47,11 @@ def generate_srt(
         )
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    model = whisper.load_model(model_size)
-    result = model.transcribe(str(audio_path), verbose=False)
+    loaded = model or whisper.load_model(model_size)
+    decode_kwargs: dict = {"verbose": False, "task": task}
+    if language:
+        decode_kwargs["language"] = language
+    result = loaded.transcribe(str(audio_path), **decode_kwargs)
     segments = result.get("segments") or []
     subs = segments_to_srt(segments)
     output_path.write_text(srt.compose(subs), encoding="utf-8")
@@ -76,13 +82,30 @@ def main() -> None:
         default="base",
         help='Whisper model size (default: "base")',
     )
+    parser.add_argument(
+        "--task",
+        choices=("transcribe", "translate"),
+        default="transcribe",
+        help="transcribe = same language; translate = to English",
+    )
+    parser.add_argument(
+        "--language",
+        default=None,
+        help="Force language code (e.g. hi, es). Default: auto-detect.",
+    )
     args = parser.parse_args()
     out = (
         args.output
         if args.output is not None
         else Path("subs") / f"{args.audio.stem}.srt"
     )
-    path = generate_srt(args.audio, out, model_size=args.model)
+    path = generate_srt(
+        args.audio,
+        out,
+        model_size=args.model,
+        task=args.task,
+        language=args.language,
+    )
     print(f"Wrote {path.resolve()}")
 
 
