@@ -1,0 +1,1 @@
+"""AutoCaption CLI scripts."""

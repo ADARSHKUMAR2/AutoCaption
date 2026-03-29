@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:04,240
+Hey everyone, let me show you how you can easily create captions like this using AI.
+
+2
+00:00:04,240 --> 00:00:06,800
+All you need to do is head over to Veed and upload your video.
+
+3
+00:00:06,800 --> 00:00:09,760
+In the editor, head over to the subtitles to auto-caption your video.
+
+4
+00:00:09,760 --> 00:00:12,720
+Then check your transcript and choose an engaging subtitle style.
+
+5
+00:00:12,720 --> 00:00:15,680
+Click edit next to the preset to further customize your captions.
+
+6
+00:00:15,680 --> 00:00:19,040
+You can add effects, one click animation and easily make them on brand.
+
+7
+00:00:19,040 --> 00:00:22,400
+And when you're happy with your video, click on Done to export your video,
+
+8
+00:00:22,400 --> 00:00:24,000
+and that's it. So try Veed below.
+
+9
+00:00:24,000 --> 00:00:25,920
+Thank you so much for watching and see you next time.
+
